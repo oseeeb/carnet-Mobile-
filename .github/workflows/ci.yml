@@ -59,6 +59,17 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash tests/e2e/android.sh
+      - name: Aperçu des captures (temporaire)
+        if: always()
+        run: |
+          python3 -m pip -q install pillow
+          python3 - <<'FIN'
+          import base64, glob, io
+          from PIL import Image
+          for f in sorted(glob.glob('captures-android/*.png')):
+              i = Image.open(f).convert('RGB'); i.thumbnail((360, 800)); b = io.BytesIO(); i.save(b, 'JPEG', quality=60)
+              print('CAPTURE', f.split('/')[-1], base64.b64encode(b.getvalue()).decode())
+          FIN
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: captures-android, path: captures-android, if-no-files-found: ignore }

@@ -2,24 +2,30 @@
 // création du carnet, chiffrement natif, rappel application fermée, réponse depuis la notification.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { _android } from 'playwright';
 
 const ID = 'com.carnetsante.mobile', SORTIE = 'captures-android';
 mkdirSync(SORTIE, { recursive: true });
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 26 });
 const sh = (c) => adb('shell', c);
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
-const jusqua = async (quoi, f, s = 60) => { for (let i = 0; i < s; i++) { const r = await Promise.resolve().then(f).catch(() => null); if (r) return r; await attendre(1000); } throw new Error(`délai dépassé : ${quoi}`); };
+const jusqua = async (quoi, f, s = 60) => {
+  let erreur = '';
+  for (let i = 0; i < s; i++) {
+    try { const r = await f(); if (r) return r; } catch (e) { erreur = ` (${e.message})`; }
+    await attendre(1000);
+  }
+  throw new Error(`délai dépassé : ${quoi}${erreur}`);
+};
 const capture = (nom) => writeFileSync(`${SORTIE}/${nom}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 26 }));
 const etape = (t) => console.log(`✓ ${t}`);
 
-let page;
+let page, appareil;
 const brancher = async () => {
-  const pid = await jusqua('processus', () => sh(`pidof ${ID} || true`).trim().split(' ')[0]);
-  await jusqua('WebView', () => sh('cat /proc/net/unix').includes(`webview_devtools_remote_${pid}`));
-  adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
-  const nav = await jusqua('connexion', () => chromium.connectOverCDP('http://127.0.0.1:9333'), 30);
-  page = await jusqua('page', () => nav.contexts()[0].pages()[0]);
+  const pid = Number(await jusqua('processus', () => sh(`pidof ${ID} || true`).trim().split(' ')[0]));
+  appareil ??= (await _android.devices())[0];
+  const vue = await jusqua('WebView', () => appareil.webViews().find((v) => v.pid() === pid));
+  page = await vue.page();
   page.setDefaultTimeout(20000);
   await page.waitForSelector('html[data-pret]');
 };
@@ -87,7 +93,7 @@ try {
 } catch (e) {
   console.error(`✗ ${e.message}`);
   try { capture('echec'); } catch {}
-  const log = adb('logcat', '-d', '-t', '4000').split('\n').filter((l) => /carnet|capacitor|AndroidRuntime|chromium|Console/i.test(l)).slice(-60).join('\n');
+  const log = adb('logcat', '-d', '-t', '20000').split('\n').filter((l) => /AndroidRuntime|Capacitor|chromium|carnetsante\.natif/.test(l)).slice(-60).join('\n');
   console.error(log);
   process.exit(1);
 }
