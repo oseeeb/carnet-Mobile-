@@ -1,0 +1,94 @@
+name: Publication
+
+# Chaque fusion dans main publie un APK installable dans les Releases.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+env:
+  VERSION_APP: 1.0.${{ github.run_number }}
+  VERSION_CODE: ${{ github.run_number }}
+
+jobs:
+  apk:
+    name: APK Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run typecheck && npm test
+      - run: npx vite build && npx cap sync android
+      - name: Préparer la clé de production, si elle existe
+        if: env.CLE_BASE64 != ''
+        run: |
+          echo "$CLE_BASE64" | base64 -d > "$RUNNER_TEMP/production.jks"
+          {
+            echo "CARNET_KEYSTORE=$RUNNER_TEMP/production.jks"
+            echo "AVEC_CLE_PROD=1"
+          } >> "$GITHUB_ENV"
+      - name: Compiler et signer
+        working-directory: android
+        env:
+          CARNET_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          CARNET_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          CARNET_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease ${AVEC_CLE_PROD:+bundleRelease} --stacktrace
+      - name: Contrôler la signature et la version
+        run: |
+          mkdir -p sortie
+          cp android/app/build/outputs/apk/release/app-release.apk "sortie/carnet-sante-$VERSION_APP.apk"
+          if [ -n "${AVEC_CLE_PROD:-}" ]; then cp android/app/build/outputs/bundle/release/app-release.aab "sortie/carnet-sante-$VERSION_APP.aab"; fi
+          OUTILS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$OUTILS/apksigner" verify --verbose --print-certs "sortie/carnet-sante-$VERSION_APP.apk"
+          "$OUTILS/aapt2" dump badging "sortie/carnet-sante-$VERSION_APP.apk" | head -3
+          (cd sortie && sha256sum * > SHA256SUMS.txt)
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "${AVEC_CLE_PROD:-}" ]; then NOTE="Version signée avec la clé de production."; else NOTE="Version de **test**, signée avec la clé de test du dépôt. Elle s'installe à côté de la future version officielle."; fi
+          cat > notes.md <<FIN
+          ## Installer sur Android (8.0 ou plus récent)
+          1. Téléchargez \`carnet-sante-$VERSION_APP.apk\` ci-dessous depuis le téléphone.
+          2. Ouvrez le fichier et autorisez l'installation depuis cette source.
+          3. Les versions suivantes s'installent par-dessus : vos données sont conservées.
+
+          $NOTE
+
+          Les fichiers iOS, ajoutés quelques minutes plus tard, servent aux essais sur simulateur ou à une signature avec un compte Apple Developer.
+          FIN
+          gh release create "v$VERSION_APP" sortie/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Carnet Santé $VERSION_APP" --notes-file notes.md --generate-notes --latest
+
+  ios:
+    name: iOS (sans signature)
+    needs: apk
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx vite build && npx cap sync ios
+      - run: bash scripts/construire_ios.sh simulateur
+      - run: bash scripts/construire_ios.sh ipa
+      - name: Ajouter à la publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "v$VERSION_APP" carnet-sante-ios-simulateur.zip carnet-sante-ios-non-signe.ipa --repo "$GITHUB_REPOSITORY" --clobber

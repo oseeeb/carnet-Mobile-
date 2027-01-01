@@ -1,0 +1,44 @@
+{
+  "name": "carnet-sante-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Carnet de santé familial, hors ligne et chiffré (Android et iOS)",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/parcours.mjs",
+    "build": "tsc --noEmit && vite build",
+    "sync": "npm run build && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios",
+    "test:android": "node tests/e2e/android.mjs",
+    "icones": "node scripts/generer_icones.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@noble/hashes": "^2.5.1",
+    "@scure/bip39": "^2.5.0",
+    "carnet-natif": "file:plugins/carnet-natif",
+    "fflate": "^0.8.4",
+    "lit-html": "^3.3.3",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@types/node": "^26.6.12",
+    "jsqr": "^1.4.0",
+    "playwright": "^1.63.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
