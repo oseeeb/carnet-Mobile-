@@ -1,0 +1,1545 @@
+{
+ "version": "REF-CM-2024.1",
+ "vaccins": [
+  {
+   "code": "BCG",
+   "nom": "Vaccin BCG",
+   "maladies": "Tuberculose (formes graves)"
+  },
+  {
+   "code": "bVPO",
+   "nom": "Vaccin polio oral bivalent",
+   "maladies": "Poliomyélite (types 1 et 3)"
+  },
+  {
+   "code": "Penta",
+   "nom": "Pentavalent (DTC-HepB-Hib)",
+   "maladies": "Diphtérie, Tétanos, Coqueluche, Hépatite B, Haemophilus influenzae b"
+  },
+  {
+   "code": "Rota",
+   "nom": "Vaccin anti-rotavirus",
+   "maladies": "Diarrhées à rotavirus"
+  },
+  {
+   "code": "PCV13",
+   "nom": "Vaccin pneumococcique conjugué",
+   "maladies": "Infections à pneumocoque (pneumonie, méningite, otite)"
+  },
+  {
+   "code": "VPI",
+   "nom": "Vaccin polio inactivé",
+   "maladies": "Poliomyélite (types 1, 2 et 3)"
+  },
+  {
+   "code": "VAP",
+   "nom": "Vaccin antipaludique",
+   "maladies": "Paludisme"
+  },
+  {
+   "code": "RR",
+   "nom": "Vaccin rougeole-rubéole",
+   "maladies": "Rougeole, Rubéole"
+  },
+  {
+   "code": "VAA",
+   "nom": "Vaccin anti-amaril",
+   "maladies": "Fièvre jaune"
+  },
+  {
+   "code": "HPV",
+   "nom": "Vaccin anti-HPV",
+   "maladies": "Infections à papillomavirus humain"
+  },
+  {
+   "code": "Td",
+   "nom": "Vaccin tétanos-diphtérie",
+   "maladies": "Tétanos, Diphtérie"
+  },
+  {
+   "code": "HepB_DN",
+   "nom": "Hépatite B dose naissance",
+   "maladies": "Hépatite virale B"
+  },
+  {
+   "code": "MenA",
+   "nom": "Vaccin méningocoque A",
+   "maladies": "Méningite à méningocoque A"
+  },
+  {
+   "code": "Men5",
+   "nom": "Vaccin méningocoque ACWXY",
+   "maladies": "Méningite à méningocoque (A, C, W, X, Y)"
+  }
+ ],
+ "echeances": [
+  {
+   "pays": "CM",
+   "vaccin": "BCG",
+   "dose": 1,
+   "ageJours": 0,
+   "ageLibelle": "Naissance",
+   "tolerance": 30,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "HepB_DN",
+   "dose": 1,
+   "ageJours": 0,
+   "ageLibelle": "Naissance (dans les 24h)",
+   "tolerance": 7,
+   "statut": "prevu_2025_2026"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "bVPO",
+   "dose": 1,
+   "ageJours": 0,
+   "ageLibelle": "Naissance",
+   "tolerance": 30,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "VAP",
+   "dose": 1,
+   "ageJours": 42,
+   "ageLibelle": "6 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "bVPO",
+   "dose": 2,
+   "ageJours": 42,
+   "ageLibelle": "6 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "Penta",
+   "dose": 1,
+   "ageJours": 42,
+   "ageLibelle": "6 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "Rota",
+   "dose": 1,
+   "ageJours": 42,
+   "ageLibelle": "6 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "PCV13",
+   "dose": 1,
+   "ageJours": 42,
+   "ageLibelle": "6 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "VAP",
+   "dose": 2,
+   "ageJours": 49,
+   "ageLibelle": "7 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "bVPO",
+   "dose": 3,
+   "ageJours": 70,
+   "ageLibelle": "10 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "Penta",
+   "dose": 2,
+   "ageJours": 70,
+   "ageLibelle": "10 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "Rota",
+   "dose": 2,
+   "ageJours": 70,
+   "ageLibelle": "10 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "PCV13",
+   "dose": 2,
+   "ageJours": 70,
+   "ageLibelle": "10 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "bVPO",
+   "dose": 4,
+   "ageJours": 98,
+   "ageLibelle": "14 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "Penta",
+   "dose": 3,
+   "ageJours": 98,
+   "ageLibelle": "14 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "Rota",
+   "dose": 3,
+   "ageJours": 98,
+   "ageLibelle": "14 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "PCV13",
+   "dose": 3,
+   "ageJours": 98,
+   "ageLibelle": "14 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "VPI",
+   "dose": 1,
+   "ageJours": 98,
+   "ageLibelle": "14 semaines",
+   "tolerance": 21,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "RR",
+   "dose": 1,
+   "ageJours": 270,
+   "ageLibelle": "9 mois",
+   "tolerance": 30,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "VAA",
+   "dose": 1,
+   "ageJours": 270,
+   "ageLibelle": "9 mois",
+   "tolerance": 30,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "VPI",
+   "dose": 2,
+   "ageJours": 270,
+   "ageLibelle": "9 mois",
+   "tolerance": 30,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "VAP",
+   "dose": 3,
+   "ageJours": 270,
+   "ageLibelle": "9 mois",
+   "tolerance": 30,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "RR",
+   "dose": 2,
+   "ageJours": 450,
+   "ageLibelle": "15 mois",
+   "tolerance": 60,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "MenA",
+   "dose": 1,
+   "ageJours": 450,
+   "ageLibelle": "15 mois",
+   "tolerance": 60,
+   "statut": "prevu_2025_2026"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "VAP",
+   "dose": 4,
+   "ageJours": 730,
+   "ageLibelle": "24 mois",
+   "tolerance": 90,
+   "statut": "actif"
+  },
+  {
+   "pays": "CM",
+   "vaccin": "HPV",
+   "dose": 1,
+   "ageJours": 3285,
+   "ageLibelle": "9 ans",
+   "tolerance": 365,
+   "statut": "actif"
+  }
+ ],
+ "medicaments": [
+  {
+   "code": "MED001",
+   "dci": "Paracétamol",
+   "classe": "Antalgique/Antipyrétique",
+   "noms": [
+    "Doliprane",
+    "Efferalgan",
+    "Panadol"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop",
+    "Suppositoire",
+    "Injectable"
+   ],
+   "dosages": [
+    "500 mg",
+    "1 g",
+    "120 mg/5 ml",
+    "250 mg"
+   ]
+  },
+  {
+   "code": "MED002",
+   "dci": "Ibuprofène",
+   "classe": "AINS",
+   "noms": [
+    "Advil",
+    "Brufen"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "200 mg",
+    "400 mg",
+    "100 mg/5 ml"
+   ]
+  },
+  {
+   "code": "MED003",
+   "dci": "Acide acétylsalicylique",
+   "classe": "Antalgique/Antiagrégant",
+   "noms": [
+    "Aspirine"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "100 mg",
+    "500 mg"
+   ]
+  },
+  {
+   "code": "MED004",
+   "dci": "Amoxicilline",
+   "classe": "Antibiotique (bêta-lactamine)",
+   "noms": [
+    "Clamoxyl",
+    "Amoxil"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop",
+    "Injectable"
+   ],
+   "dosages": [
+    "250 mg",
+    "500 mg",
+    "1 g",
+    "250 mg/5 ml"
+   ]
+  },
+  {
+   "code": "MED005",
+   "dci": "Amoxicilline + Acide clavulanique",
+   "classe": "Antibiotique (bêta-lactamine)",
+   "noms": [
+    "Augmentin"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "500/125 mg",
+    "1 g/125 mg",
+    "100/12,5 mg/ml"
+   ]
+  },
+  {
+   "code": "MED006",
+   "dci": "Azithromycine",
+   "classe": "Antibiotique (macrolide)",
+   "noms": [
+    "Zithromax"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "250 mg",
+    "500 mg",
+    "200 mg/5 ml"
+   ]
+  },
+  {
+   "code": "MED007",
+   "dci": "Ciprofloxacine",
+   "classe": "Antibiotique (fluoroquinolone)",
+   "noms": [
+    "Ciflox",
+    "Ciprofloxacine"
+   ],
+   "formes": [
+    "Comprimé",
+    "Injectable"
+   ],
+   "dosages": [
+    "250 mg",
+    "500 mg"
+   ]
+  },
+  {
+   "code": "MED008",
+   "dci": "Ceftriaxone",
+   "classe": "Antibiotique (céphalosporine)",
+   "noms": [
+    "Rocéphine"
+   ],
+   "formes": [
+    "Injectable"
+   ],
+   "dosages": [
+    "500 mg",
+    "1 g",
+    "2 g"
+   ]
+  },
+  {
+   "code": "MED009",
+   "dci": "Métronidazole",
+   "classe": "Antibiotique/Antiparasitaire",
+   "noms": [
+    "Flagyl"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop",
+    "Injectable"
+   ],
+   "dosages": [
+    "250 mg",
+    "500 mg",
+    "125 mg/5 ml"
+   ]
+  },
+  {
+   "code": "MED010",
+   "dci": "Cotrimoxazole (Sulfaméthoxazole + Triméthoprime)",
+   "classe": "Antibiotique",
+   "noms": [
+    "Bactrim"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "400/80 mg",
+    "800/160 mg",
+    "200/40 mg/5 ml"
+   ]
+  },
+  {
+   "code": "MED011",
+   "dci": "Doxycycline",
+   "classe": "Antibiotique (cycline)",
+   "noms": [
+    "Vibramycine"
+   ],
+   "formes": [
+    "Comprimé",
+    "Gélule"
+   ],
+   "dosages": [
+    "100 mg"
+   ]
+  },
+  {
+   "code": "MED012",
+   "dci": "Gentamicine",
+   "classe": "Antibiotique (aminoside)",
+   "noms": [
+    "Gentalline"
+   ],
+   "formes": [
+    "Injectable"
+   ],
+   "dosages": [
+    "40 mg/ml",
+    "80 mg"
+   ]
+  },
+  {
+   "code": "MED013",
+   "dci": "Benzylpénicilline",
+   "classe": "Antibiotique (bêta-lactamine)",
+   "noms": [
+    "Pénicilline G"
+   ],
+   "formes": [
+    "Injectable"
+   ],
+   "dosages": [
+    "1 MUI",
+    "5 MUI"
+   ]
+  },
+  {
+   "code": "MED014",
+   "dci": "Phénoxyméthylpénicilline",
+   "classe": "Antibiotique (bêta-lactamine)",
+   "noms": [
+    "Oracilline"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "1 MUI"
+   ]
+  },
+  {
+   "code": "MED015",
+   "dci": "Cloxacilline",
+   "classe": "Antibiotique (bêta-lactamine)",
+   "noms": [
+    "Orbénine"
+   ],
+   "formes": [
+    "Gélule",
+    "Injectable"
+   ],
+   "dosages": [
+    "500 mg"
+   ]
+  },
+  {
+   "code": "MED016",
+   "dci": "Érythromycine",
+   "classe": "Antibiotique (macrolide)",
+   "noms": [
+    "Érythrocine"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "250 mg",
+    "500 mg"
+   ]
+  },
+  {
+   "code": "MED017",
+   "dci": "Artéméther + Luméfantrine",
+   "classe": "Antipaludique",
+   "noms": [
+    "Coartem",
+    "Riamet"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "20/120 mg"
+   ]
+  },
+  {
+   "code": "MED018",
+   "dci": "Artésunate + Amodiaquine",
+   "classe": "Antipaludique",
+   "noms": [
+    "Coarsucam",
+    "ASAQ"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "25/67,5 mg",
+    "50/135 mg",
+    "100/270 mg"
+   ]
+  },
+  {
+   "code": "MED019",
+   "dci": "Artésunate",
+   "classe": "Antipaludique (injectable)",
+   "noms": [
+    "Malacef"
+   ],
+   "formes": [
+    "Injectable"
+   ],
+   "dosages": [
+    "60 mg"
+   ]
+  },
+  {
+   "code": "MED020",
+   "dci": "Quinine",
+   "classe": "Antipaludique",
+   "noms": [
+    "Quinimax",
+    "Surquina"
+   ],
+   "formes": [
+    "Comprimé",
+    "Injectable"
+   ],
+   "dosages": [
+    "250 mg",
+    "500 mg"
+   ]
+  },
+  {
+   "code": "MED021",
+   "dci": "Sulfadoxine + Pyriméthamine",
+   "classe": "Antipaludique (TPI)",
+   "noms": [
+    "Fansidar"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "500/25 mg"
+   ]
+  },
+  {
+   "code": "MED022",
+   "dci": "Amodiaquine",
+   "classe": "Antipaludique",
+   "noms": [
+    "Flavoquine"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "153 mg",
+    "200 mg"
+   ]
+  },
+  {
+   "code": "MED023",
+   "dci": "Albendazole",
+   "classe": "Antiparasitaire (antihelminthique)",
+   "noms": [
+    "Zentel"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "400 mg",
+    "200 mg/5 ml"
+   ]
+  },
+  {
+   "code": "MED024",
+   "dci": "Mébendazole",
+   "classe": "Antiparasitaire (antihelminthique)",
+   "noms": [
+    "Vermox"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "100 mg",
+    "500 mg"
+   ]
+  },
+  {
+   "code": "MED025",
+   "dci": "Praziquantel",
+   "classe": "Antiparasitaire (schistosomiase)",
+   "noms": [
+    "Biltricide"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "600 mg"
+   ]
+  },
+  {
+   "code": "MED026",
+   "dci": "Ivermectine",
+   "classe": "Antiparasitaire",
+   "noms": [
+    "Mectizan",
+    "Stromectol"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "3 mg"
+   ]
+  },
+  {
+   "code": "MED027",
+   "dci": "Fluconazole",
+   "classe": "Antifongique",
+   "noms": [
+    "Triflucan"
+   ],
+   "formes": [
+    "Gélule",
+    "Injectable"
+   ],
+   "dosages": [
+    "50 mg",
+    "150 mg",
+    "200 mg"
+   ]
+  },
+  {
+   "code": "MED028",
+   "dci": "Kétoconazole",
+   "classe": "Antifongique",
+   "noms": [
+    "Nizoral"
+   ],
+   "formes": [
+    "Comprimé",
+    "Crème"
+   ],
+   "dosages": [
+    "200 mg"
+   ]
+  },
+  {
+   "code": "MED029",
+   "dci": "Nystatine",
+   "classe": "Antifongique",
+   "noms": [
+    "Mycostatine"
+   ],
+   "formes": [
+    "Suspension",
+    "Comprimé"
+   ],
+   "dosages": [
+    "100 000 UI/ml"
+   ]
+  },
+  {
+   "code": "MED030",
+   "dci": "Aciclovir",
+   "classe": "Antiviral",
+   "noms": [
+    "Zovirax"
+   ],
+   "formes": [
+    "Comprimé",
+    "Crème",
+    "Injectable"
+   ],
+   "dosages": [
+    "200 mg",
+    "400 mg",
+    "800 mg"
+   ]
+  },
+  {
+   "code": "MED031",
+   "dci": "Ténofovir + Lamivudine + Dolutégravir",
+   "classe": "Antirétroviral (VIH)",
+   "noms": [
+    "TLD"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "300/300/50 mg"
+   ]
+  },
+  {
+   "code": "MED032",
+   "dci": "Ténofovir",
+   "classe": "Antiviral (hépatite B/VIH)",
+   "noms": [
+    "Viread"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "300 mg"
+   ]
+  },
+  {
+   "code": "MED033",
+   "dci": "Zidovudine + Lamivudine",
+   "classe": "Antirétroviral (VIH)",
+   "noms": [
+    "Combivir"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "300/150 mg"
+   ]
+  },
+  {
+   "code": "MED034",
+   "dci": "Sels de réhydratation orale (SRO)",
+   "classe": "Réhydratation",
+   "noms": [
+    "SRO OMS"
+   ],
+   "formes": [
+    "Poudre pour solution"
+   ],
+   "dosages": [
+    "Sachet"
+   ]
+  },
+  {
+   "code": "MED035",
+   "dci": "Zinc (sulfate)",
+   "classe": "Supplément (diarrhée)",
+   "noms": [
+    "Zinc"
+   ],
+   "formes": [
+    "Comprimé dispersible"
+   ],
+   "dosages": [
+    "20 mg"
+   ]
+  },
+  {
+   "code": "MED036",
+   "dci": "Oméprazole",
+   "classe": "Antisécrétoire (IPP)",
+   "noms": [
+    "Mopral",
+    "Oméprazole"
+   ],
+   "formes": [
+    "Gélule",
+    "Injectable"
+   ],
+   "dosages": [
+    "20 mg",
+    "40 mg"
+   ]
+  },
+  {
+   "code": "MED037",
+   "dci": "Ranitidine",
+   "classe": "Antisécrétoire (anti-H2)",
+   "noms": [
+    "Azantac"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "150 mg",
+    "300 mg"
+   ]
+  },
+  {
+   "code": "MED038",
+   "dci": "Métoclopramide",
+   "classe": "Antiémétique",
+   "noms": [
+    "Primpéran"
+   ],
+   "formes": [
+    "Comprimé",
+    "Injectable"
+   ],
+   "dosages": [
+    "10 mg"
+   ]
+  },
+  {
+   "code": "MED039",
+   "dci": "Lopéramide",
+   "classe": "Antidiarrhéique",
+   "noms": [
+    "Imodium"
+   ],
+   "formes": [
+    "Gélule"
+   ],
+   "dosages": [
+    "2 mg"
+   ]
+  },
+  {
+   "code": "MED040",
+   "dci": "Sel de fer (Sulfate ferreux) + Acide folique",
+   "classe": "Antianémique",
+   "noms": [
+    "Fumafer",
+    "Tardyferon"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "200 mg + 0,25 mg"
+   ]
+  },
+  {
+   "code": "MED041",
+   "dci": "Acide folique",
+   "classe": "Supplément",
+   "noms": [
+    "Speciafoldine"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "5 mg"
+   ]
+  },
+  {
+   "code": "MED042",
+   "dci": "Salbutamol",
+   "classe": "Bronchodilatateur",
+   "noms": [
+    "Ventoline"
+   ],
+   "formes": [
+    "Aérosol",
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "100 µg/dose",
+    "2 mg",
+    "2 mg/5 ml"
+   ]
+  },
+  {
+   "code": "MED043",
+   "dci": "Beclométasone",
+   "classe": "Corticoïde inhalé",
+   "noms": [
+    "Bécotide"
+   ],
+   "formes": [
+    "Aérosol"
+   ],
+   "dosages": [
+    "250 µg/dose"
+   ]
+  },
+  {
+   "code": "MED044",
+   "dci": "Prednisolone",
+   "classe": "Corticoïde",
+   "noms": [
+    "Solupred"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "5 mg",
+    "20 mg"
+   ]
+  },
+  {
+   "code": "MED045",
+   "dci": "Dexaméthasone",
+   "classe": "Corticoïde",
+   "noms": [
+    "Dexaméthasone"
+   ],
+   "formes": [
+    "Comprimé",
+    "Injectable"
+   ],
+   "dosages": [
+    "0,5 mg",
+    "4 mg/ml"
+   ]
+  },
+  {
+   "code": "MED046",
+   "dci": "Hydrocortisone",
+   "classe": "Corticoïde",
+   "noms": [
+    "Hydrocortisone"
+   ],
+   "formes": [
+    "Injectable",
+    "Crème"
+   ],
+   "dosages": [
+    "100 mg"
+   ]
+  },
+  {
+   "code": "MED047",
+   "dci": "Amlodipine",
+   "classe": "Antihypertenseur (inhibiteur calcique)",
+   "noms": [
+    "Amlor"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "5 mg",
+    "10 mg"
+   ]
+  },
+  {
+   "code": "MED048",
+   "dci": "Nifédipine",
+   "classe": "Antihypertenseur (inhibiteur calcique)",
+   "noms": [
+    "Adalate"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "10 mg",
+    "20 mg"
+   ]
+  },
+  {
+   "code": "MED049",
+   "dci": "Hydrochlorothiazide",
+   "classe": "Diurétique",
+   "noms": [
+    "Esidrex"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "25 mg"
+   ]
+  },
+  {
+   "code": "MED050",
+   "dci": "Furosémide",
+   "classe": "Diurétique",
+   "noms": [
+    "Lasilix"
+   ],
+   "formes": [
+    "Comprimé",
+    "Injectable"
+   ],
+   "dosages": [
+    "40 mg",
+    "20 mg/2 ml"
+   ]
+  },
+  {
+   "code": "MED051",
+   "dci": "Énalapril",
+   "classe": "Antihypertenseur (IEC)",
+   "noms": [
+    "Rénitec"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "5 mg",
+    "20 mg"
+   ]
+  },
+  {
+   "code": "MED052",
+   "dci": "Lisinopril",
+   "classe": "Antihypertenseur (IEC)",
+   "noms": [
+    "Zestril"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "10 mg",
+    "20 mg"
+   ]
+  },
+  {
+   "code": "MED053",
+   "dci": "Aténolol",
+   "classe": "Bêta-bloquant",
+   "noms": [
+    "Ténormine"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "50 mg",
+    "100 mg"
+   ]
+  },
+  {
+   "code": "MED054",
+   "dci": "Méthyldopa",
+   "classe": "Antihypertenseur (grossesse)",
+   "noms": [
+    "Aldomet"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "250 mg"
+   ]
+  },
+  {
+   "code": "MED055",
+   "dci": "Metformine",
+   "classe": "Antidiabétique",
+   "noms": [
+    "Glucophage"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "500 mg",
+    "850 mg",
+    "1000 mg"
+   ]
+  },
+  {
+   "code": "MED056",
+   "dci": "Glibenclamide",
+   "classe": "Antidiabétique (sulfamide)",
+   "noms": [
+    "Daonil"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "5 mg"
+   ]
+  },
+  {
+   "code": "MED057",
+   "dci": "Insuline (humaine, rapide/NPH)",
+   "classe": "Antidiabétique",
+   "noms": [
+    "Insuline"
+   ],
+   "formes": [
+    "Injectable"
+   ],
+   "dosages": [
+    "100 UI/ml"
+   ]
+  },
+  {
+   "code": "MED058",
+   "dci": "Hydroxyurée",
+   "classe": "Antidrépanocytaire",
+   "noms": [
+    "Hydréa",
+    "Siklos"
+   ],
+   "formes": [
+    "Gélule",
+    "Comprimé"
+   ],
+   "dosages": [
+    "500 mg",
+    "1000 mg"
+   ]
+  },
+  {
+   "code": "MED059",
+   "dci": "Acide folique (drépanocytose)",
+   "classe": "Supplément",
+   "noms": [
+    "Acide folique"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "5 mg"
+   ]
+  },
+  {
+   "code": "MED060",
+   "dci": "Carbamazépine",
+   "classe": "Antiépileptique",
+   "noms": [
+    "Tégrétol"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "200 mg"
+   ]
+  },
+  {
+   "code": "MED061",
+   "dci": "Phénobarbital",
+   "classe": "Antiépileptique",
+   "noms": [
+    "Gardénal"
+   ],
+   "formes": [
+    "Comprimé",
+    "Injectable"
+   ],
+   "dosages": [
+    "50 mg",
+    "100 mg"
+   ]
+  },
+  {
+   "code": "MED062",
+   "dci": "Valproate de sodium",
+   "classe": "Antiépileptique",
+   "noms": [
+    "Dépakine"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "200 mg",
+    "500 mg"
+   ]
+  },
+  {
+   "code": "MED063",
+   "dci": "Diazépam",
+   "classe": "Anxiolytique/Anticonvulsivant",
+   "noms": [
+    "Valium"
+   ],
+   "formes": [
+    "Comprimé",
+    "Injectable"
+   ],
+   "dosages": [
+    "5 mg",
+    "10 mg"
+   ]
+  },
+  {
+   "code": "MED064",
+   "dci": "Amitriptyline",
+   "classe": "Antidépresseur",
+   "noms": [
+    "Laroxyl"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "25 mg"
+   ]
+  },
+  {
+   "code": "MED065",
+   "dci": "Chlorphénamine",
+   "classe": "Antihistaminique",
+   "noms": [
+    "Chlorphénamine"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "4 mg"
+   ]
+  },
+  {
+   "code": "MED066",
+   "dci": "Cétirizine",
+   "classe": "Antihistaminique",
+   "noms": [
+    "Zyrtec"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "10 mg",
+    "5 mg/5 ml"
+   ]
+  },
+  {
+   "code": "MED067",
+   "dci": "Prométhazine",
+   "classe": "Antihistaminique",
+   "noms": [
+    "Phénergan"
+   ],
+   "formes": [
+    "Comprimé",
+    "Sirop"
+   ],
+   "dosages": [
+    "25 mg"
+   ]
+  },
+  {
+   "code": "MED068",
+   "dci": "Oxyde de zinc / calamine",
+   "classe": "Dermatologie",
+   "noms": [
+    "Calamine"
+   ],
+   "formes": [
+    "Lotion",
+    "Crème"
+   ],
+   "dosages": []
+  },
+  {
+   "code": "MED069",
+   "dci": "Chlorhexidine",
+   "classe": "Antiseptique",
+   "noms": [
+    "Chlorhexidine"
+   ],
+   "formes": [
+    "Solution"
+   ],
+   "dosages": [
+    "0,05 %",
+    "4 %"
+   ]
+  },
+  {
+   "code": "MED070",
+   "dci": "Povidone iodée",
+   "classe": "Antiseptique",
+   "noms": [
+    "Bétadine"
+   ],
+   "formes": [
+    "Solution"
+   ],
+   "dosages": [
+    "10 %"
+   ]
+  },
+  {
+   "code": "MED071",
+   "dci": "Oxytocine",
+   "classe": "Utérotonique",
+   "noms": [
+    "Syntocinon"
+   ],
+   "formes": [
+    "Injectable"
+   ],
+   "dosages": [
+    "5 UI/ml",
+    "10 UI/ml"
+   ]
+  },
+  {
+   "code": "MED072",
+   "dci": "Misoprostol",
+   "classe": "Utérotonique/Gynécologie",
+   "noms": [
+    "Cytotec"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "200 µg"
+   ]
+  },
+  {
+   "code": "MED073",
+   "dci": "Sulfate de magnésium",
+   "classe": "Éclampsie/Convulsions",
+   "noms": [
+    "Sulfate de magnésium"
+   ],
+   "formes": [
+    "Injectable"
+   ],
+   "dosages": [
+    "500 mg/ml"
+   ]
+  },
+  {
+   "code": "MED074",
+   "dci": "Nifurtimox",
+   "classe": "Antiparasitaire (trypanosomiase)",
+   "noms": [
+    "Lampit"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "120 mg"
+   ]
+  },
+  {
+   "code": "MED075",
+   "dci": "Tramadol",
+   "classe": "Antalgique (palier 2)",
+   "noms": [
+    "Contramal",
+    "Topalgic"
+   ],
+   "formes": [
+    "Gélule",
+    "Injectable"
+   ],
+   "dosages": [
+    "50 mg",
+    "100 mg"
+   ]
+  },
+  {
+   "code": "MED076",
+   "dci": "Codéine + Paracétamol",
+   "classe": "Antalgique (palier 2)",
+   "noms": [
+    "Codoliprane",
+    "Efferalgan Codéiné"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "500/30 mg"
+   ]
+  },
+  {
+   "code": "MED077",
+   "dci": "Morphine",
+   "classe": "Antalgique (palier 3)",
+   "noms": [
+    "Morphine",
+    "Skenan"
+   ],
+   "formes": [
+    "Comprimé",
+    "Injectable"
+   ],
+   "dosages": [
+    "10 mg",
+    "30 mg"
+   ]
+  },
+  {
+   "code": "MED078",
+   "dci": "Diclofénac",
+   "classe": "AINS",
+   "noms": [
+    "Voltarène"
+   ],
+   "formes": [
+    "Comprimé",
+    "Injectable",
+    "Gel"
+   ],
+   "dosages": [
+    "50 mg",
+    "75 mg"
+   ]
+  },
+  {
+   "code": "MED079",
+   "dci": "Oméga (vitamine A)",
+   "classe": "Supplément",
+   "noms": [
+    "Vitamine A"
+   ],
+   "formes": [
+    "Capsule"
+   ],
+   "dosages": [
+    "100 000 UI",
+    "200 000 UI"
+   ]
+  },
+  {
+   "code": "MED080",
+   "dci": "Vitamine C (acide ascorbique)",
+   "classe": "Supplément",
+   "noms": [
+    "Vitamine C"
+   ],
+   "formes": [
+    "Comprimé"
+   ],
+   "dosages": [
+    "500 mg"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+/* Adaptations de la maquette à une vraie application plein écran. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); user-select: none; -webkit-user-select: none; }
+input, textarea { user-select: text; -webkit-user-select: text; }
+.device { border: 0; border-radius: 0; width: 100%; max-width: 720px; margin: 0 auto; height: 100vh; height: 100dvh; max-height: none; min-height: 0; box-shadow: none; }
+.apphead { padding-top: max(12px, env(safe-area-inset-top)); }
+.tabbar { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+.scroll { padding-bottom: 20px; }
+.sheet { padding-bottom: max(25px, env(safe-area-inset-bottom)); }
+.welcome { padding-top: max(24px, env(safe-area-inset-top)); }
+.lock-view { padding-top: max(26px, env(safe-area-inset-top)); }
+@supports not (background: color-mix(in srgb, red, blue)) { .tabbar { background: var(--surface); } }
+@media (max-height: 700px) { .lock-view { padding-top: 12px; padding-bottom: 8px; } .lock-view .mark { margin: 0 auto 10px; } .pin-dots { margin: 14px 0; } .keypad button { height: 48px; } }
+
+.avatar { overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.banner .grow { flex: 1; min-width: 0; }
+.banner .mini-btn { margin-top: 9px; }
+.banner > button { align-self: flex-start; color: var(--muted); padding: 4px; }
+.badge.free { border: 1px dashed var(--accent2); background: transparent; }
+button.day { width: 100%; color: var(--muted); }
+button.day.current { color: var(--surface); }
+button.day.today:not(.current) { box-shadow: inset 0 0 0 1.5px var(--accent2); }
+.day i.none { visibility: hidden; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.puces button { padding: 8px 11px; border-radius: 20px; background: var(--soft); color: var(--accent); font-size: 12px; font-weight: 700; min-height: 36px; }
+.pages { display: flex; gap: 9px; overflow: auto; padding: 4px 0 8px; }
+.pages figure { margin: 0; flex: 0 0 96px; }
+.pages img { width: 96px; height: 120px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
+.pages figcaption { display: flex; justify-content: space-between; margin-top: 4px; }
+.pages figcaption button { min-width: 30px; min-height: 32px; display: grid; place-items: center; color: var(--accent); }
+.pages figcaption button:disabled { opacity: .25; }
+.recadrage { position: relative; touch-action: none; margin: 0 auto 12px; width: fit-content; }
+.recadrage img { display: block; max-width: 100%; max-height: 58vh; border-radius: 8px; }
+.recadrage .cadre { position: absolute; border: 2px solid #6dc0ab; box-shadow: 0 0 0 2000px #10282466; }
+.recadrage .masque { position: absolute; inset: 0; overflow: hidden; border-radius: 8px; }
+.recadrage .coin { position: absolute; width: 44px; height: 44px; margin: -22px; display: grid; place-items: center; }
+.recadrage .coin::after { content: ""; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 4px solid #246b62; }
+.visionneuse { position: fixed; inset: 0; z-index: 40; background: #0c1716; touch-action: none; overflow: hidden; display: grid; place-items: center; }
+.visionneuse img { max-width: 100vw; max-height: 100vh; transform-origin: center; will-change: transform; }
+.visionneuse button { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 46px; height: 46px; border-radius: 50%; background: #ffffff22; color: #fff; display: grid; place-items: center; }
+.observance { display: flex; flex-wrap: wrap; gap: 6px; }
+.observance button { border-radius: 10px; padding: 7px 8px; font-size: 11px; font-weight: 700; background: var(--surface2); color: var(--muted); min-width: 62px; text-align: center; }
+.observance b { display: block; font-size: 12px; margin-bottom: 2px; }
+.observance .p-Prise { background: var(--soft); color: var(--accent); }
+.observance .p-Sautée { background: var(--surface2); color: var(--ink); }
+.observance .p-Reportée { background: var(--warningbg); color: var(--warning); }
+.observance .p-NonConfirmée { background: var(--dangerbg); color: var(--danger); }
+.qr canvas, .qr img { width: min(260px, 72vw); height: auto; }
+/* Vue tiers : gros caractères et fort contraste (US-41). */
+.tiers .vital small { font-size: 14px; color: var(--ink); }
+.tiers .vital b { font-size: 24px; color: var(--ink); }
+.phrase { font-family: ui-monospace, Menlo, monospace; line-height: 2; font-size: 17px; user-select: text; -webkit-user-select: text; }
+.attente { display: inline-block; width: 17px; height: 17px; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: tour .8s linear infinite; }
+@keyframes tour { to { transform: rotate(360deg); } }
+.field .ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+.demo { background: var(--warningbg); color: var(--warning); font-size: 11px; font-weight: 700; text-align: center; padding: max(5px, env(safe-area-inset-top)) 10px 5px; flex-shrink: 0; }
+.demo ~ .apphead { padding-top: 10px; }
+.demo button { text-decoration: underline; font-weight: 800; }
+/* La maquette n'appliquait pas la couleur de texte du thème : titres illisibles en mode sombre. */
+.device { color: var(--ink); }
+.results:empty { display: none; }
+.grid2 > :only-child { grid-column: 1 / -1; }

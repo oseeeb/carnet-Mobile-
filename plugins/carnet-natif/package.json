@@ -1,0 +1,11 @@
+{
+  "name": "carnet-natif",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Services natifs du Carnet de santé : secrets, biométrie, fichiers et rappels actionnables",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "capacitor": { "ios": { "src": "ios" }, "android": { "src": "android" } },
+  "peerDependencies": { "@capacitor/core": ">=9.0.0" }
+}
