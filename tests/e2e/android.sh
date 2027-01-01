@@ -2,7 +2,7 @@
 # Installe les deux versions : parcours complet sur la version de débogage, démarrage seul sur celle publiée.
 set -euo pipefail
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-node tests/e2e/android.mjs
+timeout -k 10 600 node tests/e2e/android.mjs
 APK=android/app/build/outputs/apk/release/app-release.apk
 adb install -r "$APK"
 adb logcat -c

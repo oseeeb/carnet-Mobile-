@@ -6,7 +6,7 @@ import { _android } from 'playwright';
 
 const ID = 'com.carnetsante.mobile', SORTIE = 'captures-android';
 mkdirSync(SORTIE, { recursive: true });
-const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 26 });
+const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 30000 });
 const sh = (c) => adb('shell', c);
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 const jusqua = async (quoi, f, s = 60) => {
@@ -17,7 +17,7 @@ const jusqua = async (quoi, f, s = 60) => {
   }
   throw new Error(`délai dépassé : ${quoi}${erreur}`);
 };
-const capture = (nom) => writeFileSync(`${SORTIE}/${nom}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 26 }));
+const capture = (nom) => writeFileSync(`${SORTIE}/${nom}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 26, timeout: 30000 }));
 const etape = (t) => console.log(`✓ ${t}`);
 
 let page, appareil;
@@ -76,6 +76,7 @@ try {
   sh('cmd statusbar collapse'); etape('report de 30 minutes depuis la notification');
 
   sh(`am start -W -n ${ID}/.MainActivity`); await brancher();
+  await page.locator('.keypad').or(page.getByText('Bonjour, Awa')).first().waitFor();
   if (await page.locator('.keypad').count()) await saisirPin();
   await page.getByText('Bonjour, Awa').waitFor();
   await page.locator('.tabbar button', { hasText: 'Prises' }).click();
@@ -93,7 +94,8 @@ try {
 } catch (e) {
   console.error(`✗ ${e.message}`);
   try { capture('echec'); } catch {}
-  const log = adb('logcat', '-d', '-t', '20000').split('\n').filter((l) => /AndroidRuntime|Capacitor|chromium|carnetsante\.natif/.test(l)).slice(-60).join('\n');
+  let log = '';
+  try { log = adb('logcat', '-d', '-t', '20000').split('\n').filter((l) => /AndroidRuntime|Capacitor|chromium|carnetsante\.natif/.test(l)).slice(-60).join('\n'); } catch {}
   console.error(log);
   process.exit(1);
 }
