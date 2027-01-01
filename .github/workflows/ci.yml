@@ -89,7 +89,10 @@ jobs:
           FIN
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: captures-android-${{ matrix.api }}-${{ matrix.gpu }}, path: captures-android, if-no-files-found: ignore }
+        with:
+          name: captures-android-${{ matrix.api }}-${{ matrix.gpu }}
+          path: captures-android
+          if-no-files-found: ignore
 
   ios:
     name: iOS (simulateur)
