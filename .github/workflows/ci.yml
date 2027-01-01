@@ -31,8 +31,16 @@ jobs:
         with: { name: echec-web, path: captures-echec.png, if-no-files-found: ignore }
 
   android:
-    name: Android (émulateur)
+    name: Android (émulateur ${{ matrix.api }} ${{ matrix.gpu }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, gpu: swiftshader_indirect }
+          - { api: 34, gpu: swangle_indirect }
+          - { api: 34, gpu: lavapipe }
+          - { api: 35, gpu: swiftshader_indirect }
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -52,15 +60,22 @@ jobs:
       - name: Parcours réel, rappels compris
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           cores: 4
           ram-size: 4096M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: bash tests/e2e/android.sh
+      - name: Diagnostic (temporaire)
+        if: failure()
+        run: |
+          pgrep -a qemu || echo "DIAG émulateur arrêté"
+          free -m | sed 's/^/DIAG /'
+          sudo dmesg | tail -25 | sed 's/^/DIAG /'
+          find /tmp "$HOME/.android" -maxdepth 4 -name '*.dmp' 2>/dev/null | sed 's/^/DIAG /'
       - name: Aperçu des captures (temporaire)
         if: always()
         run: |
@@ -74,7 +89,7 @@ jobs:
           FIN
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: captures-android, path: captures-android, if-no-files-found: ignore }
+        with: { name: captures-android-${{ matrix.api }}-${{ matrix.gpu }}, path: captures-android, if-no-files-found: ignore }
 
   ios:
     name: iOS (simulateur)

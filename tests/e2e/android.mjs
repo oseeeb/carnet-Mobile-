@@ -77,7 +77,8 @@ try {
 
   sh(`am start -W -n ${ID}/.MainActivity`); await brancher();
   await page.locator('.keypad').or(page.getByText('Bonjour, Awa')).first().waitFor();
-  if (await page.locator('.keypad').count()) await saisirPin();
+  capture('4b-reouverture'); etape('réouverture');
+  if (await page.locator('.keypad').count()) { await saisirPin(); etape('PIN saisi'); }
   await page.getByText('Bonjour, Awa').waitFor();
   await page.locator('.tabbar button', { hasText: 'Prises' }).click();
   await page.locator('#screen .badge', { hasText: 'Reportée' }).waitFor(); capture('5-prise-reportee'); etape('réponse retrouvée dans le carnet');
